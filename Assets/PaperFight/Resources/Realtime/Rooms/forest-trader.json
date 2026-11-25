@@ -1,0 +1,9 @@
+{
+  "id": "forest-trader",
+  "displayName": "Forest Trader",
+  "type": 3,
+  "width": 13,
+  "height": 7,
+  "allowedDoors": 15,
+  "objects": []
+}

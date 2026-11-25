@@ -1,0 +1,9 @@
+{
+  "id": "treasure-glade",
+  "displayName": "Treasure Glade",
+  "type": 2,
+  "width": 12,
+  "height": 8,
+  "allowedDoors": 15,
+  "objects": []
+}

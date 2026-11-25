@@ -1,0 +1,9 @@
+{
+  "id": "start-clearing",
+  "displayName": "Quiet Clearing",
+  "type": 0,
+  "width": 16,
+  "height": 8,
+  "allowedDoors": 15,
+  "objects": []
+}

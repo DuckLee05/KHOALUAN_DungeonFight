@@ -1,0 +1,26 @@
+# Unity project source only
+/*
+!/Assets/
+!/Packages/
+!/ProjectSettings/
+!/README.md
+!/.gitignore
+!/.gitattributes
+/Tools/
+**/[Ll]ibrary/
+**/[Tt]emp/
+**/[Oo]bj/
+**/[Bb]uilds/
+**/[Ll]ogs/
+**/UserSettings/
+**/.vs/
+**/bin/
+**/obj/
+*.csproj
+*.sln
+*.slnx
+*.user
+*.pidb
+*.pdb
+.DS_Store
+**/__pycache__/

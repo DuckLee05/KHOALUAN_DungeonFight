@@ -1,0 +1,557 @@
+{
+  "entries": [
+    {
+      "resource": "Realtime/Enemies/Sketch/Archer-sheet",
+      "x": 0.05041436464088398,
+      "y": 0.024861878453038673,
+      "width": 0.9357734806629834,
+      "height": 0.9521178637200737
+    },
+    {
+      "resource": "Realtime/Enemies/Sketch/Boss-sheet",
+      "x": 0.015625,
+      "y": 0.010416666666666666,
+      "width": 0.966796875,
+      "height": 0.9798177083333334
+    },
+    {
+      "resource": "Realtime/Enemies/Sketch/Mage-sheet",
+      "x": 0.03729281767955801,
+      "y": 0.03683241252302026,
+      "width": 0.9233425414364641,
+      "height": 0.9373848987108656
+    },
+    {
+      "resource": "Realtime/Enemies/Sketch/Runner-sheet",
+      "x": 0.017955801104972375,
+      "y": 0.06445672191528545,
+      "width": 0.9709944751381215,
+      "height": 0.8222836095764272
+    },
+    {
+      "resource": "Realtime/Enemies/Sketch/Sweeper-sheet",
+      "x": 0.020027624309392266,
+      "y": 0.058011049723756904,
+      "width": 0.9599447513812155,
+      "height": 0.8747697974217311
+    },
+    {
+      "resource": "Realtime/Hero/blood-splat-strip",
+      "x": 0.05064456721915286,
+      "y": 0.2596685082872928,
+      "width": 0.9185082872928176,
+      "height": 0.47513812154696133
+    },
+    {
+      "resource": "Realtime/Hero/cloaked-hero-base",
+      "x": 0.20698689956331878,
+      "y": 0.11790393013100436,
+      "width": 0.5930131004366812,
+      "height": 0.7620087336244541
+    },
+    {
+      "resource": "Realtime/Hero/cloaked-hero-dash-strip",
+      "x": 0.0216390423572744,
+      "y": 0.0,
+      "width": 0.9558011049723757,
+      "height": 0.9212707182320442
+    },
+    {
+      "resource": "Realtime/Hero/cloaked-hero-idle-strip",
+      "x": 0.0432780847145488,
+      "y": 0.10359116022099447,
+      "width": 0.9166666666666666,
+      "height": 0.7776243093922652
+    },
+    {
+      "resource": "Realtime/Hero/cloaked-hero-walk-strip",
+      "x": 0.037753222836095765,
+      "y": 0.09944751381215469,
+      "width": 0.934622467771639,
+      "height": 0.7955801104972375
+    },
+    {
+      "resource": "Realtime/hero-portrait",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1.0,
+      "height": 1.0
+    },
+    {
+      "resource": "Realtime/Items/healing-vial",
+      "x": 0.24720893141945774,
+      "y": 0.1762360446570973,
+      "width": 0.562200956937799,
+      "height": 0.69377990430622
+    },
+    {
+      "resource": "Realtime/Skills/guard",
+      "x": 0.13955342902711323,
+      "y": 0.1379585326953748,
+      "width": 0.7216905901116427,
+      "height": 0.7169059011164274
+    },
+    {
+      "resource": "Realtime/Skills/second_wind",
+      "x": 0.22248803827751196,
+      "y": 0.10606060606060606,
+      "width": 0.5645933014354066,
+      "height": 0.8253588516746412
+    },
+    {
+      "resource": "Realtime/Skills/sw_cleave",
+      "x": 0.03349282296650718,
+      "y": 0.027910685805422646,
+      "width": 0.9457735247208932,
+      "height": 0.9537480063795853
+    },
+    {
+      "resource": "Realtime/Skills/sw_execution",
+      "x": 0.2687188019966722,
+      "y": 0.077217125382263,
+      "width": 0.4700499168053245,
+      "height": 0.8723241590214067
+    },
+    {
+      "resource": "Realtime/Skills/sw_guard",
+      "x": 0.16108452950558214,
+      "y": 0.03827751196172249,
+      "width": 0.6786283891547049,
+      "height": 0.9282296650717703
+    },
+    {
+      "resource": "Realtime/Skills/sw_guard_break",
+      "x": 0.21212121212121213,
+      "y": 0.07177033492822966,
+      "width": 0.5829346092503987,
+      "height": 0.8732057416267942
+    },
+    {
+      "resource": "Realtime/Skills/sw_heavy_cut",
+      "x": 0.1634768740031898,
+      "y": 0.06220095693779904,
+      "width": 0.6674641148325359,
+      "height": 0.8787878787878788
+    },
+    {
+      "resource": "Realtime/Skills/sw_iron_step",
+      "x": 0.044657097288676235,
+      "y": 0.04784688995215311,
+      "width": 0.9090909090909091,
+      "height": 0.937799043062201
+    },
+    {
+      "resource": "Realtime/Skills/sw_kingfall",
+      "x": 0.11881977671451356,
+      "y": 0.029505582137161084,
+      "width": 0.7759170653907496,
+      "height": 0.9433811802232854
+    },
+    {
+      "resource": "Realtime/Skills/sw_lunge",
+      "x": 0.15311004784688995,
+      "y": 0.0430622009569378,
+      "width": 0.6746411483253588,
+      "height": 0.9250398724082934
+    },
+    {
+      "resource": "Realtime/Skills/sw_rising_cut",
+      "x": 0.16507177033492823,
+      "y": 0.05263157894736842,
+      "width": 0.671451355661882,
+      "height": 0.9019138755980861
+    },
+    {
+      "resource": "Realtime/Skills/sw_wide_arc",
+      "x": 0.05342902711323764,
+      "y": 0.1291866028708134,
+      "width": 0.8971291866028708,
+      "height": 0.7208931419457735
+    },
+    {
+      "resource": "Realtime/Skills/player_basic",
+      "x": 0.13556618819776714,
+      "y": 0.12679425837320574,
+      "width": 0.8301435406698564,
+      "height": 0.7352472089314195
+    },
+    {
+      "resource": "Realtime/Stations/chest-closed",
+      "x": 0.1953125,
+      "y": 0.216796875,
+      "width": 0.6100260416666666,
+      "height": 0.580078125
+    },
+    {
+      "resource": "Realtime/Stations/chest-open",
+      "x": 0.20442708333333334,
+      "y": 0.2138671875,
+      "width": 0.5911458333333334,
+      "height": 0.646484375
+    },
+    {
+      "resource": "Realtime/Stations/forge-strip",
+      "x": 0.029465930018416207,
+      "y": 0.1671270718232044,
+      "width": 0.9442909760589319,
+      "height": 0.7375690607734806
+    },
+    {
+      "resource": "Realtime/Stations/shop-stall",
+      "x": 0.22200520833333334,
+      "y": 0.1640625,
+      "width": 0.5553385416666666,
+      "height": 0.7265625
+    },
+    {
+      "resource": "Realtime/UI/aim-crosshair-bold",
+      "x": 0.14992025518341306,
+      "y": 0.15231259968102073,
+      "width": 0.7001594896331739,
+      "height": 0.7057416267942583
+    },
+    {
+      "resource": "Realtime/UI/card-back",
+      "x": 0.099609375,
+      "y": 0.08268229166666667,
+      "width": 0.8017578125,
+      "height": 0.837890625
+    },
+    {
+      "resource": "Realtime/UI/card-reward-burst",
+      "x": 0.04538341158059468,
+      "y": 0.036585365853658534,
+      "width": 0.9123630672926447,
+      "height": 0.9357723577235773
+    },
+    {
+      "resource": "Realtime/UI/boss-intro-glow",
+      "x": 0.024720893141945772,
+      "y": 0.027910685805422646,
+      "width": 0.9473684210526315,
+      "height": 0.9521531100478469
+    },
+    {
+      "resource": "Realtime/UI/coin",
+      "x": 0.0773524720893142,
+      "y": 0.07575757575757576,
+      "width": 0.8460925039872408,
+      "height": 0.8452950558213717
+    },
+    {
+      "resource": "Realtime/UI/deck-icon",
+      "x": 0.09444844989185291,
+      "y": 0.12698412698412698,
+      "width": 0.8125450612833454,
+      "height": 0.7733686067019401
+    },
+    {
+      "resource": "Realtime/UI/health-frame",
+      "x": 0.019337016574585635,
+      "y": 0.3729281767955801,
+      "width": 0.9613259668508287,
+      "height": 0.2596685082872928
+    },
+    {
+      "resource": "Realtime/UI/health-loss-ink",
+      "x": 0.30303030303030304,
+      "y": 0.2711323763955343,
+      "width": 0.40271132376395535,
+      "height": 0.43460925039872406
+    },
+    {
+      "resource": "Realtime/UI/icon-battle",
+      "x": 0.171875,
+      "y": 0.1875,
+      "width": 0.63671875,
+      "height": 0.58203125
+    },
+    {
+      "resource": "Realtime/UI/icon-boss",
+      "x": 0.15625,
+      "y": 0.2734375,
+      "width": 0.671875,
+      "height": 0.53515625
+    },
+    {
+      "resource": "Realtime/UI/icon-chest",
+      "x": 0.16015625,
+      "y": 0.234375,
+      "width": 0.68359375,
+      "height": 0.53515625
+    },
+    {
+      "resource": "Realtime/UI/icon-close",
+      "x": 0.22265625,
+      "y": 0.20703125,
+      "width": 0.5625,
+      "height": 0.5703125
+    },
+    {
+      "resource": "Realtime/UI/icon-exit",
+      "x": 0.1875,
+      "y": 0.16015625,
+      "width": 0.62109375,
+      "height": 0.65234375
+    },
+    {
+      "resource": "Realtime/UI/icon-player",
+      "x": 0.16015625,
+      "y": 0.18359375,
+      "width": 0.67578125,
+      "height": 0.69921875
+    },
+    {
+      "resource": "Realtime/UI/icon-settings",
+      "x": 0.19921875,
+      "y": 0.2109375,
+      "width": 0.6015625,
+      "height": 0.5859375
+    },
+    {
+      "resource": "Realtime/UI/icon-shop",
+      "x": 0.1796875,
+      "y": 0.2265625,
+      "width": 0.640625,
+      "height": 0.56640625
+    },
+    {
+      "resource": "Realtime/UI/icon-start",
+      "x": 0.26171875,
+      "y": 0.18359375,
+      "width": 0.40234375,
+      "height": 0.65234375
+    },
+    {
+      "resource": "Realtime/UI/icon-unknown",
+      "x": 0.16796875,
+      "y": 0.1640625,
+      "width": 0.66796875,
+      "height": 0.66796875
+    },
+    {
+      "resource": "Realtime/UI/icon-upgrade",
+      "x": 0.2265625,
+      "y": 0.23046875,
+      "width": 0.57421875,
+      "height": 0.5703125
+    },
+    {
+      "resource": "Realtime/UI/ink-modal-frame",
+      "x": 0.011067708333333334,
+      "y": 0.0458984375,
+      "width": 0.978515625,
+      "height": 0.9091796875
+    },
+    {
+      "resource": "Realtime/UI/map-room",
+      "x": 0.08203125,
+      "y": 0.10546875,
+      "width": 0.83984375,
+      "height": 0.79296875
+    },
+    {
+      "resource": "Realtime/UI/money-bar-frame",
+      "x": 0.028744326777609682,
+      "y": 0.17780580075662042,
+      "width": 0.9420070600100857,
+      "height": 0.6759142496847415
+    },
+    {
+      "resource": "Realtime/UI/pause-button",
+      "x": 0.11244019138755981,
+      "y": 0.11483253588516747,
+      "width": 0.7783094098883573,
+      "height": 0.7703349282296651
+    },
+    {
+      "resource": "Realtime/UI/player-health-frame",
+      "x": 0.03591160220994475,
+      "y": 0.1298342541436464,
+      "width": 0.929097605893186,
+      "height": 0.761049723756906
+    },
+    {
+      "resource": "Realtime/UI/skill-card-frame-clean",
+      "x": 0.0634765625,
+      "y": 0.048177083333333336,
+      "width": 0.873046875,
+      "height": 0.9251302083333334
+    },
+    {
+      "resource": "Realtime/UI/skill-ring",
+      "x": 0.03189792663476874,
+      "y": 0.03668261562998405,
+      "width": 0.9362041467304625,
+      "height": 0.9298245614035088
+    },
+    {
+      "resource": "Realtime/UI/skill-tag-melee",
+      "x": 0.08011049723756906,
+      "y": 0.1712707182320442,
+      "width": 0.8383977900552486,
+      "height": 0.6795580110497238
+    },
+    {
+      "resource": "Realtime/UI/skill-tag-support",
+      "x": 0.0630755064456722,
+      "y": 0.1850828729281768,
+      "width": 0.8752302025782689,
+      "height": 0.6104972375690608
+    },
+    {
+      "resource": "Realtime/UI/skill-tag-ultimate",
+      "x": 0.049723756906077346,
+      "y": 0.17955801104972377,
+      "width": 0.893646408839779,
+      "height": 0.6602209944751382
+    },
+    {
+      "resource": "Realtime/UI/tier-common",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1.0,
+      "height": 1.0
+    },
+    {
+      "resource": "Realtime/UI/tier-rare",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1.0,
+      "height": 1.0
+    },
+    {
+      "resource": "Realtime/UI/tier-super-rare",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1.0,
+      "height": 1.0
+    },
+    {
+      "resource": "Realtime/UI/tier-unique",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1.0,
+      "height": 1.0
+    },
+    {
+      "resource": "Realtime/VFX/arrow",
+      "x": 0.14908854166666666,
+      "y": 0.380859375,
+      "width": 0.7057291666666666,
+      "height": 0.2373046875
+    },
+    {
+      "resource": "Realtime/VFX/ring",
+      "x": 0.11328125,
+      "y": 0.1806640625,
+      "width": 0.7858072916666666,
+      "height": 0.6669921875
+    },
+    {
+      "resource": "Realtime/VFX/sweep",
+      "x": 0.03325817361894025,
+      "y": 0.27846674182638104,
+      "width": 0.9441939120631342,
+      "height": 0.4092446448703495
+    },
+    {
+      "resource": "Realtime/VFX/thrust",
+      "x": 0.072265625,
+      "y": 0.3779296875,
+      "width": 0.8645833333333334,
+      "height": 0.2353515625
+    },
+    {
+      "resource": "Realtime/Weapons/Sword",
+      "x": 0.029465930018416207,
+      "y": 0.1464088397790055,
+      "width": 0.9392265193370166,
+      "height": 0.680939226519337
+    },
+    {
+      "resource": "Realtime/World/boss-portal-door",
+      "x": 0.3115234375,
+      "y": 0.061848958333333336,
+      "width": 0.3759765625,
+      "height": 0.9055989583333334
+    },
+    {
+      "resource": "Realtime/World/boss-portal-frame",
+      "x": 0.011235955056179775,
+      "y": 0.01838235294117647,
+      "width": 0.9775280898876404,
+      "height": 0.9735294117647059
+    },
+    {
+      "resource": "Realtime/World/Floors/floor-1",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1.0,
+      "height": 1.0
+    },
+    {
+      "resource": "Realtime/World/Floors/floor-2",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1.0,
+      "height": 1.0
+    },
+    {
+      "resource": "Realtime/World/Floors/floor-3",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1.0,
+      "height": 1.0
+    },
+    {
+      "resource": "Realtime/World/Floors/floor-4",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1.0,
+      "height": 1.0
+    },
+    {
+      "resource": "Realtime/World/Floors/floor-5",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1.0,
+      "height": 1.0
+    },
+    {
+      "resource": "Realtime/World/Floors/floor-6",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1.0,
+      "height": 1.0
+    },
+    {
+      "resource": "Realtime/World/ink-floor",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1.0,
+      "height": 1.0
+    },
+    {
+      "resource": "Realtime/World/ink-gate-cell-closed",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1.0,
+      "height": 1.0
+    },
+    {
+      "resource": "Realtime/World/ink-wall-cell",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1.0,
+      "height": 1.0
+    },
+    {
+      "resource": "Realtime/World/transition-doors",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1.0,
+      "height": 1.0
+    }
+  ]
+}

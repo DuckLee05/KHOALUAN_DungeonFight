@@ -1,0 +1,136 @@
+{
+  "id": "stone-crossing",
+  "displayName": "Stone Crossing",
+  "type": 1,
+  "width": 14,
+  "height": 9,
+  "allowedDoors": 15,
+  "objects": [
+    {
+      "kind": 1,
+      "x": 0.46,
+      "y": 0.25,
+      "phase": 1,
+      "size": 0.8
+    },
+    {
+      "kind": 5,
+      "x": 0.23,
+      "y": 0.25,
+      "phase": 1,
+      "size": 1
+    },
+    {
+      "kind": 6,
+      "x": 0.49,
+      "y": 0.62,
+      "phase": 1,
+      "size": 1
+    },
+    {
+      "kind": 7,
+      "x": 0.77,
+      "y": 0.25,
+      "phase": 1,
+      "size": 1
+    },
+    {
+      "kind": 6,
+      "x": 0.23,
+      "y": 0.75,
+      "phase": 1,
+      "size": 1
+    },
+    {
+      "kind": 8,
+      "x": 0.77,
+      "y": 0.75,
+      "phase": 1,
+      "size": 1
+    },
+    {
+      "kind": 5,
+      "x": 0.62,
+      "y": 0.44,
+      "phase": 1,
+      "size": 1
+    },
+    {
+      "kind": 6,
+      "x": 0.23,
+      "y": 0.25,
+      "phase": 2,
+      "size": 1
+    },
+    {
+      "kind": 7,
+      "x": 0.49,
+      "y": 0.62,
+      "phase": 2,
+      "size": 1
+    },
+    {
+      "kind": 6,
+      "x": 0.77,
+      "y": 0.25,
+      "phase": 2,
+      "size": 1
+    },
+    {
+      "kind": 8,
+      "x": 0.23,
+      "y": 0.75,
+      "phase": 2,
+      "size": 1
+    },
+    {
+      "kind": 5,
+      "x": 0.77,
+      "y": 0.75,
+      "phase": 2,
+      "size": 1
+    },
+    {
+      "kind": 7,
+      "x": 0.23,
+      "y": 0.25,
+      "phase": 3,
+      "size": 1
+    },
+    {
+      "kind": 6,
+      "x": 0.49,
+      "y": 0.62,
+      "phase": 3,
+      "size": 1
+    },
+    {
+      "kind": 8,
+      "x": 0.77,
+      "y": 0.25,
+      "phase": 3,
+      "size": 1
+    },
+    {
+      "kind": 5,
+      "x": 0.23,
+      "y": 0.75,
+      "phase": 3,
+      "size": 1
+    },
+    {
+      "kind": 5,
+      "x": 0.77,
+      "y": 0.75,
+      "phase": 3,
+      "size": 1
+    },
+    {
+      "kind": 6,
+      "x": 0.62,
+      "y": 0.44,
+      "phase": 3,
+      "size": 1
+    }
+  ]
+}

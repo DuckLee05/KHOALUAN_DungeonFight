@@ -1,0 +1,9 @@
+{
+  "id": "ink-forge",
+  "displayName": "Ink Forge",
+  "type": 4,
+  "width": 13,
+  "height": 7,
+  "allowedDoors": 15,
+  "objects": []
+}

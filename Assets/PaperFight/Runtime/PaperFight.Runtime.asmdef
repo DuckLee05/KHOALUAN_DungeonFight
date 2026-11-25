@@ -1,0 +1,1 @@
+{"name":"PaperFight.Runtime","rootNamespace":"PaperFight.Unity","references":["PaperFight.Core","Unity.InputSystem","Unity.ugui"]}
