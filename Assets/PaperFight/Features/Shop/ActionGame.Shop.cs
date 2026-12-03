@@ -35,7 +35,7 @@ namespace PaperFight.Unity
 
         // ---------------- ĐIỀU KIỆN VÀ XỬ LÝ CHÍNH ----------------
         // Tổng quan: Chuẩn bị hàng bán cho cửa hàng hiện tại.
-        // Luồng xử lý: Nếu không có phòng cửa hàng, game dừng. Nếu có, game kiểm tra và tạo hàng khi cần, cập nhật danh sách hàng; nếu trước đó cửa hàng trống, game lưu lượt chơi.
+        // Luồng xử lý: Nếu không có phòng cửa hàng, game dừng. Nếu có, game kiểm tra và tạo hàng khi cần, nếu trước đó cửa hàng trống, game lưu lượt chơi.
         // Gọi SaveRunCheckpoint trong ActionGame.Save.cs.
         // Gọi EnsureStock trong RoomShop.cs.
         // Gọi RewardFor trong SkillCatalog.cs.
@@ -45,7 +45,6 @@ namespace PaperFight.Unity
                 return;
             bool empty = currentNode.shopOffer == null || currentNode.shopOffer.Length == 0;
             RoomShop.EnsureStock(currentNode, () => Skills.RewardFor(pool, shopRng));
-            shopOffer = currentNode.shopOffer;
             if (empty)
                 SaveRunCheckpoint();
         }

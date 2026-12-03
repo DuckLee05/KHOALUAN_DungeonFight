@@ -51,19 +51,15 @@ namespace PaperFight.Realtime
                 cast.Swing = true;
                 cast.AdvanceDone = 0;
                 cast.AdvanceStart = start;
-                if (cast.Combo != null)
-                    cast.Combo.Displayed = s.CopyId;
                 bool sweeping = s.Motion == AttackMotion.Sweep || s.Motion == AttackMotion.Spin || s.Motion == AttackMotion.Auto && (s.Shape == SkillShape.Sweep || s.Shape == SkillShape.Ring);
                 var stroke = new ArenaEvent(ArenaSignal.Swing, PlayerHurtCenter, 0, s.Id)
                 {
                     Direction = cast.Aim,
                     Shape = s.Shape,
-                    Motion = s.Motion,
                     Reach = s.Reach,
                     Arc = s.Arc,
                     Duration = s.Stroke / cast.PlaybackSpeed,
                     HitIndex = cast.HitsDone,
-                    CastId = cast.Id,
                     SwingSequence = sweeping ? nextSwingSequence++ : -1
                 };
                 Events.Add(stroke);
@@ -122,7 +118,7 @@ namespace PaperFight.Realtime
         {
             var s = cast.Skill;
             bool hit = false;
-            var area = new DamageArea(PlayerHurtCenter, cast.Aim, s.Shape, s.Reach, s.Arc) { CutsProjectiles = true, CastId = cast.Id };
+            var area = new DamageArea(PlayerHurtCenter, cast.Aim, s.Shape, s.Reach, s.Arc) { CutsProjectiles = true };
             DamageAreas.Add(area);
             foreach (var foe in Foes)
             {

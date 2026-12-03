@@ -22,7 +22,6 @@ namespace PaperFight.Unity
 
         public System.Action<InkDeathBurstGraphic> Finished;
 
-        public int RenderedVertexCount { get; private set; }
 
 
         // ---------------- GIAO DIỆN, ÂM THANH VÀ HIỆU ỨNG ----------------
@@ -55,7 +54,6 @@ namespace PaperFight.Unity
         protected override void OnPopulateMesh(VertexHelper vh)
         {
             vh.Clear();
-            RenderedVertexCount = 0;
             float t = Mathf.Clamp01(Age / Lifetime), fade = 1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.25f, 1, t));
             if (fade <= 0)
                 return;
@@ -85,7 +83,6 @@ namespace PaperFight.Unity
                 vh.AddTriangle(start, start + 2, start + 3);
             }
 
-            RenderedVertexCount = vh.currentVertCount;
         }
 
         // Tổng quan: Vẽ một cụm mực có viền không đều.

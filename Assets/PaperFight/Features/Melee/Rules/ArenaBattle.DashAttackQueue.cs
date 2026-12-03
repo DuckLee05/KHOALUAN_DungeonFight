@@ -15,9 +15,6 @@ namespace PaperFight.Realtime
 
         Cast dashResume;
 
-        // Tổng quan: Cho biết mã kỹ năng của đòn được giữ lại để tiếp tục sau khi lướt.
-        // Luồng xử lý: Nếu có đòn trong dashResume, game lấy mã kỹ năng của đòn đó; nếu không thì không có mã.
-        public string DashResumeId => dashResume?.Skill.Id;
 
 
         // ---------------- ĐIỀU KIỆN VÀ XỬ LÝ CHÍNH ----------------
@@ -58,13 +55,11 @@ namespace PaperFight.Realtime
                 active = new Cast
                 {
                     Skill = prior.Skill,
-                    Id = ++nextCastId,
                     HitsDone = prior.HitsDone,
                     Time = prior.Skill.Windup + prior.HitsDone * prior.Skill.Gap,
                     Aim = Facing,
                     Charge = prior.Charge,
                     PlaybackSpeed = prior.PlaybackSpeed,
-                    Combo = prior.Combo
                 };
                 AdvanceCast(0);
             }

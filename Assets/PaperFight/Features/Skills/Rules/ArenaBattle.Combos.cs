@@ -24,11 +24,10 @@ namespace PaperFight.Realtime
             // ---------------- KHAI BÁO VÀ DỮ LIỆU CẦN DÙNG ----------------
             public Skill[] Cards;
 
-            public int Next, Group;
+            public int Next;
 
             public float Wait;
 
-            public string Displayed;
         }
 
         // Tổng quan: Các lá tự hoạt động sau khi tung có thể dùng ngay cả khi player đang lướt.
@@ -149,7 +148,6 @@ namespace PaperFight.Realtime
                 {
                     skill
                 },
-                Group = group
             };
             comboRuns.Add(run);
             if (instant || DashTime <= 0)
@@ -172,13 +170,12 @@ namespace PaperFight.Realtime
             if (skill.Shape == SkillShape.Special)
             {
                 UseSpecialCard(skill);
-                run.Displayed = skill.CopyId;
                 // Nhịp tung ngắn. Hiệu ứng sau khi rời tay chạy riêng.
                 run.Wait = IsInstantSkill(skill) ? 0 : ThousandCutsDuration;
             }
             else
             {
-                StartCast(skill, 0, speed, run);
+                StartCast(skill, 0, speed);
                 run.Wait = (skill.Windup + Math.Max(0, skill.Hits - 1) * skill.Gap + skill.Stroke + skill.Recovery) / speed;
             }
             Events.Add(new ArenaEvent(ArenaSignal.Used, Player, 0, skill.Name) { SkillId = skill.Id });

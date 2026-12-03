@@ -155,8 +155,6 @@ namespace PaperFight.Realtime
                 else
                     buyer.Pool.Add(Skills.NewCopy(item.Id));
             }
-            else
-                ;
             buyer.MaxHp += item.MaxHealth;
             buyer.Hp = item.Kind == ShopItemKind.Healing ? buyer.MaxHp : Math.Min(buyer.MaxHp, buyer.Hp + item.Heal);
             return true;

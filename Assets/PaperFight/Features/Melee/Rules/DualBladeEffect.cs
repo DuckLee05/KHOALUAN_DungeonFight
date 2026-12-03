@@ -82,8 +82,6 @@ namespace PaperFight.Realtime
             var dir=new V2((float)Math.Cos(a),(float)Math.Sin(a));
             return new WeaponPose{Hilt=aim*.10f+side,Direction=dir,Length=DualBladeEffect.SpriteBladeLength};
         }
-        // Tổng quan: Lấy đầu lưỡi đao theo tư thế của tay đang xét.
-        public static V2 BladeTip(DualBladeEffect e,float age,int blade){var p=Pose(e,age,blade);return e.Origin+p.Hilt+p.Direction*p.Length;}
         // Tổng quan: Giữ đầu vệt trong tầm và góc thực tế của đòn.
         public static V2 Clip(DualBladeEffect e,V2 world)
         {

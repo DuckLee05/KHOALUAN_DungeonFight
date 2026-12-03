@@ -14,9 +14,6 @@ namespace PaperFight.Unity
         // ---------------- KHAI BÁO VÀ DỮ LIỆU CẦN DÙNG ----------------
         bool overEnemy;
 
-        // Tổng quan: Cho biết dấu ngắm hiện đang được báo là ở trên quái không.
-        // Luồng xử lý: Game dùng trạng thái overEnemy đã được cập nhật.
-        public bool OverEnemy => overEnemy;
 
 
         // ---------------- GIAO DIỆN, ÂM THANH VÀ HIỆU ỨNG ----------------

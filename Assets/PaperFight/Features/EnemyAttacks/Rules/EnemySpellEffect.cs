@@ -33,15 +33,14 @@ namespace PaperFight.Realtime
 
         public EnemyKind Owner;
 
-        public Foe Caster;
 
         public EnemySpellKind Kind;
 
         public HashSet<Foe> Hit;
 
-        public V2 Origin, Aim, SourceFloor;
+        public V2 Origin, Aim;
 
-        public float Reach, Width, InnerRadius, Muzzle, Age, Arc, GroundOffset, Lifetime = .45f;
+        public float Reach, Width, InnerRadius, Muzzle, Age, GroundOffset, Lifetime = .45f;
 
         public bool PlayerHit, Friendly;
     }
@@ -118,7 +117,7 @@ namespace PaperFight.Realtime
         // Luồng xử lý: Game ghi loại quái, loại hiệu ứng, vị trí, hướng, kích thước, thời gian và sát thương. Với tia sáng của PrismBeam, game còn đặt khoảng lệch điểm phát tia theo kích thước thân boss.
         void EnemySpell(Foe foe, EnemySpellKind kind, DamageArea area, float lifetime = .45f)
         {
-            EnemySpells.Add(new EnemySpellEffect { Id = ++nextEnemySpell, Owner = foe.Kind, Kind = kind, Origin = area.Origin, Aim = area.Direction, Reach = area.Reach, Width = area.HalfWidth, InnerRadius = area.InnerRadius, Lifetime = lifetime, Damage = foe.Damage, SourceFloor = foe.Footprint.Center, GroundOffset = foe.Footprint.Center.Y - foe.HurtCenter.Y, Muzzle = kind == EnemySpellKind.Beam ? (foe.BossSkill == BossAttack.PrismBeam ? foe.HurtRadius * .9f : 0) : 0 });
+            EnemySpells.Add(new EnemySpellEffect { Id = ++nextEnemySpell, Owner = foe.Kind, Kind = kind, Origin = area.Origin, Aim = area.Direction, Reach = area.Reach, Width = area.HalfWidth, InnerRadius = area.InnerRadius, Lifetime = lifetime, Damage = foe.Damage, GroundOffset = foe.Footprint.Center.Y - foe.HurtCenter.Y, Muzzle = kind == EnemySpellKind.Beam ? (foe.BossSkill == BossAttack.PrismBeam ? foe.HurtRadius * .9f : 0) : 0 });
         }
 
         // Tổng quan: Xác định vùng tia sáng có tính đến vật cản.

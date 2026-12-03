@@ -188,9 +188,6 @@ namespace PaperFight.Unity
             extra = new int[Defaults.Length];
         }
 
-        // Tổng quan: Đổi nút chính của một thao tác sang phím bàn phím.
-        // Luồng xử lý: Game chuyển role và key sang bước kiểm tra, gán nút chính và lưu nếu hợp lệ.
-        public void Rebind(ActionRole role, Key key) => Rebind(role, (int)key, false);
 
         // Tổng quan: Đổi và lưu nút chính hoặc nút phụ của một thao tác.
         // Luồng xử lý: Game từ chối Space cho thao tác khác tương tác, nút chính để trống, Escape và các mã ngoài phạm vi được chấp nhận. Nếu hợp lệ, game gán trigger vào nút chính hoặc phụ theo alternate rồi lưu cài đặt.

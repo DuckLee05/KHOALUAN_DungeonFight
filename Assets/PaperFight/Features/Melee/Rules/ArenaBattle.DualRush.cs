@@ -38,9 +38,9 @@ namespace PaperFight.Realtime
                 cast.RushHits = new HashSet<Foe>();
                 var stroke = new ArenaEvent(ArenaSignal.Swing, PlayerHurtCenter, 0, skill.Id)
                 {
-                    Direction = cast.Aim, Shape = skill.Shape, Motion = skill.Motion,
+                    Direction = cast.Aim, Shape = skill.Shape,
                     Reach = skill.Reach, Arc = skill.Arc,
-                    Duration = skill.Stroke / cast.PlaybackSpeed, CastId = cast.Id
+                    Duration = skill.Stroke / cast.PlaybackSpeed
                 };
                 Events.Add(stroke);
                 AddDualEffect(cast, stroke);
@@ -89,7 +89,7 @@ namespace PaperFight.Realtime
             var end = to + cast.Aim * DualRush.Tip;
             DamageAreas.Add(new DamageArea(start, cast.Aim, SkillShape.Thrust, V2.Distance(start, end), 0)
             {
-                HalfWidth = DualRush.HalfWidth, CutsProjectiles = true, CastId = cast.Id, Remaining = .05f
+                HalfWidth = DualRush.HalfWidth, CutsProjectiles = true, Remaining = .05f
             });
 
             foreach (var foe in Foes)

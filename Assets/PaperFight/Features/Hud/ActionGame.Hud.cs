@@ -20,7 +20,7 @@ namespace PaperFight.Unity
     {
 
         // ---------------- KHAI BÁO VÀ DỮ LIỆU CẦN DÙNG ----------------
-        Text hpText, shieldText, dashText,  poolText, ultimateText, helpText;
+        Text shieldText, dashText,  poolText, helpText;
 
         readonly List<SlotView> slots = new List<SlotView>();
 
@@ -52,7 +52,7 @@ namespace PaperFight.Unity
 
             public Text Name, Key, Cooldown;
 
-            public Image Panel, Bar, Back, ArtImage;
+            public Image Bar, Back, ArtImage;
 
             public RectTransform Art;
 
@@ -106,7 +106,6 @@ namespace PaperFight.Unity
             hud.gameObject.AddComponent<GraphicRaycaster>();
             healthFillSprite = CapsuleSprite();
             playerHealth = HealthBar("Player health", hud, 24, 22, 650, 175, true);
-            hpText = playerHealth.Value;
             var portrait = NinjaSprites.Portrait();
             bool closeUpPortrait = true;
             var avatar = UiFactory.Panel("Avatar", playerHealth.Root, 16, 13, 145, 145, new Color32(228, 219, 199, 255));
@@ -388,7 +387,6 @@ namespace PaperFight.Unity
                 slot.Cooldown.gameObject.SetActive(false);
             }
 
-            ultimateText = slots[3].Cooldown;
         }
 
         // Tổng quan: Tạo một ô kỹ năng hình tròn.
@@ -424,7 +422,6 @@ namespace PaperFight.Unity
             {
                 Root = host,
                 RestPosition = host.anchoredPosition,
-                Panel = frame,
                 Bar = shade,
                 Back = back,
                 Art = art,

@@ -17,10 +17,6 @@ namespace PaperFight.Realtime
         double enemyDamageRemainder = .5;
 
 
-        // ---------------- ĐIỀU KIỆN VÀ XỬ LÝ CHÍNH ----------------
-        // Tổng quan: Cho người chơi nhận một đòn không áp mức điều chỉnh sát thương của quái.
-        // Luồng xử lý: Game chuyển damage và source sang bước xử lý sát thương chung, với thông tin đòn này không được tính là đòn của quái.
-        public void HitPlayer(int damage, V2 source) => HitPlayer(damage, source, false);
 
         const float UltimateProtectionDuration = 1f;
         float ultimateProtection;

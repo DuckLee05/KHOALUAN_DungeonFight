@@ -41,9 +41,8 @@ namespace PaperFight.Realtime
 
         public float SpecialClock, SpecialCooldown, SpecialFlight, FlightElapsed;
 
-        public V2 FlightStart, FlightEnd, SpecialLanding;
+        public V2 FlightStart, FlightEnd;
 
-        public float PerimeterDirection;
     }
 
 
@@ -73,7 +72,6 @@ namespace PaperFight.Realtime
             int index = 0;
             foreach (var item in enemyBlueprint.Where(x => Math.Max(1, x.phase) == phase))
             {
-                var kind = EnemyRoster.Kind(item.kind);
                 var foe = MakeEncounterFoe(item);
                 var reserved = Foes.Concat(SpawnDrops.Select(d => d.Foe)).ToArray();
                 foe.Position = RoomSpawnSafety.Find(foe, Room, Obstacles, reserved, Player);

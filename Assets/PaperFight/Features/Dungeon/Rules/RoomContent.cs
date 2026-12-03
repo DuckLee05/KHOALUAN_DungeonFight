@@ -269,11 +269,7 @@ namespace PaperFight.Realtime
     {
 
         // ---------------- KHAI BÁO VÀ DỮ LIỆU CẦN DÙNG ----------------
-        public int chain;
-
-        public uint seed;
-
-        public int current;
+public int current;
 
         public List<RoomNode> nodes = new List<RoomNode>();
 
@@ -310,11 +306,7 @@ namespace PaperFight.Realtime
             if (chain < 0 || chain >= ChainCount)
                 throw new ArgumentOutOfRangeException(nameof(chain));
             var rng = new ArenaRng(seed ^ (uint)(0x9e3779b9u * (chain + 1)));
-            var map = new RunMap
-            {
-                chain = chain,
-                seed = seed
-            };
+            var map = new RunMap();
             var occupied = new HashSet<(int x, int y)>
             {
                 (0, 0)

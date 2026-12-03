@@ -74,7 +74,6 @@ namespace PaperFight.Realtime
             foe.Winding = false;
             foe.LungeTime = boss ? .30f : .24f;
             foe.LungeElapsed = 0;
-            foe.LungeStart = foe.Position;
             foe.LungeDirection = foe.Aim;
             foe.LungeHit = false;
             foe.LungeBoss = boss;

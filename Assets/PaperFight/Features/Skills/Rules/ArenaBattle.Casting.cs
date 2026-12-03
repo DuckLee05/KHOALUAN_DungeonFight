@@ -70,15 +70,13 @@ namespace PaperFight.Realtime
 
         // Tổng quan: Chuẩn bị một lượt ra đòn và đưa lượt đó vào xử lý.
         // Luồng xử lý: Game lưu kỹ năng, lượng nạp charge trong khoảng từ 0 đến 1, tốc độ và chuỗi đòn được cung cấp. Nếu đang có đòn khác hoạt động, game giữ lại đòn đó để tiếp tục xử lý, rồi bắt đầu đòn mới.
-        void StartCast(Skill skill, float charge = 0, float playbackSpeed = 1, ComboRun combo = null)
+        void StartCast(Skill skill, float charge = 0, float playbackSpeed = 1)
         {
             var cast = new Cast
             {
                 Skill = skill,
-                Id = ++nextCastId,
                 Charge = Math.Max(0, Math.Min(1, charge)),
                 PlaybackSpeed = playbackSpeed,
-                Combo = combo,
                 CallsStorm = StormTime > 0,
                 FollowTarget = FollowTargetForCast()
             };

@@ -26,7 +26,6 @@ namespace PaperFight.Unity
         bool deckOpen;
         Image deckPortrait, deckPortraitRing;
 
-        string deckSelectedSkill;
 
         // Tổng quan: Cho biết người chơi có thể đổi trang bị kỹ năng lúc này không.
         // Luồng xử lý: Game yêu cầu có trận và người chơi đang ở hành lang, phòng đã dọn, chưa có phòng hiện tại hoặc phòng không phải phòng chiến đấu.
@@ -107,7 +106,6 @@ namespace PaperFight.Unity
         {
             if (cinematicActive || rolling || page == Page.Menu)
                 return;
-            deckSelectedSkill = null;
             playerReserveScroll = null;
             deckOpen = true;
             paused = true;

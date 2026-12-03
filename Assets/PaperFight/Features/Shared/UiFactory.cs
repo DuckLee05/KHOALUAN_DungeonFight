@@ -12,7 +12,7 @@ namespace PaperFight.Unity
     {
 
         // ---------------- KHAI BÁO VÀ DỮ LIỆU CẦN DÙNG ----------------
-        public static readonly Color Ink = new Color32(44, 52, 45, 255), Paper = new Color32(242, 233, 211, 255), Cream = new Color32(253, 247, 230, 255), Green = new Color32(49, 78, 65, 255), Gold = new Color32(176, 126, 49, 255), Muted = new Color32(106, 112, 99, 255);
+        public static readonly Color Ink = new Color32(44, 52, 45, 255), Cream = new Color32(253, 247, 230, 255);
 
         static Sprite inkPanelSkin;
 

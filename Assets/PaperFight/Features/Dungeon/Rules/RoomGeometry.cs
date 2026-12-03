@@ -36,9 +36,6 @@ namespace PaperFight.Realtime
         // Gọi V2 trong ArenaTypes.cs.
         public V2 Center => new V2((Left + Right) * .5f, (Top + Bottom) * .5f);
 
-        // Tổng quan: Kiểm tra phòng có gần hình vuông không.
-        // Luồng xử lý: Game so chiều rộng và chiều cao; nếu chênh nhau dưới 0,01 thì xem phòng là vuông.
-        public bool Square => Math.Abs((Right - Left) - (Bottom - Top)) < .01f;
 
 
         // ---------------- ĐIỀU KIỆN VÀ XỬ LÝ CHÍNH ----------------
@@ -60,35 +57,6 @@ namespace PaperFight.Realtime
             Doors = (DoorSide[])doors.Clone();
         }
 
-        // Tổng quan: Tạo phòng với kích thước và các cửa được chọn ngẫu nhiên.
-        // Luồng xử lý: Game yêu cầu có rng, xáo bốn phía rồi chọn từ một đến bốn phía làm cửa. Sau đó game chọn kích thước theo room và đặt phòng quanh giữa khu vực trận.
-        // Gọi Next trong ArenaTypes.cs.
-        public static RoomGeometry Create(int room, ArenaRng rng)
-        {
-            if (rng == null)
-                throw new ArgumentNullException(nameof(rng));
-            var sides = new[]
-            {
-                DoorSide.North,
-                DoorSide.East,
-                DoorSide.South,
-                DoorSide.West
-            };
-            for (int i = sides.Length - 1; i > 0; i--)
-            {
-                int j = rng.Next(i + 1);
-                var swap = sides[i];
-                sides[i] = sides[j];
-                sides[j] = swap;
-            }
-
-            int count = 1 + rng.Next(4);
-            var chosen = new DoorSide[count];
-            Array.Copy(sides, chosen, count);
-            float width = (room == 1 ? 12 : 22) * WallCellSize, height = 12 * WallCellSize;
-            float cx = ArenaBattle.Width * .5f, cy = ArenaBattle.Height * .5f;
-            return new RoomGeometry(room, cx - width * .5f, cy - height * .5f, cx + width * .5f, cy + height * .5f, chosen);
-        }
 
         // Tổng quan: Kiểm tra phòng có cửa ở một phía không.
         // Luồng xử lý: Game tìm side trong các phía cửa của phòng.
@@ -113,29 +81,7 @@ namespace PaperFight.Realtime
             return HasDoor(north ? DoorSide.North : DoorSide.South) && Math.Abs(foot.Center.X - Center.X) <= DoorHalfWidth - foot.HalfWidth;
         }
 
-        // Tổng quan: Kiểm tra một vị trí có được phép đứng hoặc đi qua cửa với khoảng chừa đều không.
-        // Luồng xử lý: Game dùng radius làm khoảng chừa ở các phía và ở cửa, rồi kiểm tra theo tình trạng doorOpen và player.
-        public bool Allows(V2 p, float radius, bool doorOpen, bool player) => Allows(p, radius, radius, radius, radius, doorOpen, player);
 
-        // Tổng quan: Kiểm tra một vị trí có được phép đứng trong phòng hoặc đi qua cửa không.
-        // Luồng xử lý: Nếu p nằm trong phòng sau khi chừa khoảng cần thiết ở các mép thì được phép. Nếu vượt giới hạn, chỉ người chơi khi cửa mở mới được xét; game không cho xuyên góc và yêu cầu phía đó có cửa cùng đủ chỗ theo doorRadius.
-        public bool Allows(V2 p, float sideClearance, float topClearance, float bottomClearance, float doorRadius, bool doorOpen, bool player)
-        {
-            bool left = p.X < Left + sideClearance, right = p.X > Right - sideClearance, top = p.Y < Top + topClearance, bottom = p.Y > Bottom - bottomClearance;
-            if (!left && !right && !top && !bottom)
-                return true;
-            if (!player || !doorOpen)
-                return false;
-            if ((left || right) && (top || bottom))
-                return false;
-            if (left)
-                return HasDoor(DoorSide.West) && Math.Abs(p.Y - Center.Y) <= DoorHalfWidth - doorRadius;
-            if (right)
-                return HasDoor(DoorSide.East) && Math.Abs(p.Y - Center.Y) <= DoorHalfWidth - doorRadius;
-            if (top)
-                return HasDoor(DoorSide.North) && Math.Abs(p.X - Center.X) <= DoorHalfWidth - doorRadius;
-            return HasDoor(DoorSide.South) && Math.Abs(p.X - Center.X) <= DoorHalfWidth - doorRadius;
-        }
 
         // Tổng quan: Xác định người chơi đã ra khỏi phòng qua cửa nào.
         // Luồng xử lý: Game kiểm tra p đã vượt mép phòng ở phía có cửa và còn nằm trong khoảng cửa đủ cho người chơi chưa. Nếu có thì cho biết phía cửa; nếu chưa thì không có phía ra.

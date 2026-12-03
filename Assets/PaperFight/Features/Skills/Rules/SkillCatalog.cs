@@ -14,7 +14,7 @@ namespace PaperFight.Realtime
     {
 
         // ---------------- KHAI BÁO VÀ DỮ LIỆU CẦN DÙNG ----------------
-        public readonly string Id, Name, ProjectileAssetId;
+        public readonly string Id, Name;
         public string CopyId { get; private set; }
 
         // Tổng quan: Giữ thông số gốc và xác định đúng lá đang cầm để tìm cấp nâng cấp.
@@ -33,7 +33,7 @@ namespace PaperFight.Realtime
 
         public readonly float Reach, Cooldown, Windup, Stroke, Gap, Recovery, Advance, Arc, ChargeBonus;
 
-        public readonly bool Ultimate, Starter, ManualAim;
+        public readonly bool Ultimate;
 
         public readonly int Tier;
 
@@ -45,12 +45,11 @@ namespace PaperFight.Realtime
         // ---------------- ĐIỀU KIỆN VÀ XỬ LÝ CHÍNH ----------------
         // Tổng quan: Lưu đầy đủ thông tin để một kỹ năng có thể được dùng trong game.
         // Luồng xử lý: Game ghi lại tên, hình dạng, sát thương, tầm, thời gian, số lượt đánh, tác dụng hỗ trợ và các thông tin khác được cung cấp khi tạo kỹ năng.
-        public Skill(string id, string name, SkillShape shape, int damage, float reach, float cooldown, int hits = 1, float advance = 0, int shield = 0, int heal = 0, bool ultimate = false, bool starter = false, int price = 80, float chargeBonus = 1, float windup = 0, float stroke = .1f, float gap = .12f, float recovery = .025f, float arc = 110, int tier = 1, bool manualAim = false, string projectileAssetId = "projectile.arrow.basic", AttackMotion motion = AttackMotion.Auto)
+        public Skill(string id, string name, SkillShape shape, int damage, float reach, float cooldown, int hits = 1, float advance = 0, int shield = 0, int heal = 0, bool ultimate = false, int price = 80, float chargeBonus = 1, float windup = 0, float stroke = .1f, float gap = .12f, float recovery = .025f, float arc = 110, int tier = 1, AttackMotion motion = AttackMotion.Auto)
         {
             Motion = motion;
             Id = CopyId = id;
             Name = name;
-            ProjectileAssetId = projectileAssetId;
             Shape = shape;
             Damage = damage;
             Reach = reach;
@@ -60,7 +59,6 @@ namespace PaperFight.Realtime
             Shield = shield;
             Heal = heal;
             Ultimate = ultimate || tier >= 4;
-            Starter = starter;
             Price = Ultimate ? 0 : price;
             ChargeBonus = chargeBonus;
             Windup = windup;
@@ -69,7 +67,6 @@ namespace PaperFight.Realtime
             Recovery = recovery;
             Arc = arc;
             Tier = tier;
-            ManualAim = manualAim;
         }
 
         // Tổng quan: Tính lượng tác dụng sau khi nâng cấp.

@@ -24,7 +24,7 @@ namespace PaperFight.Unity
         [Serializable]
         public sealed class Sheet
         {
-            public int rows, referenceHeight;
+            public int referenceHeight;
             public Frame[] frames;
         }
 

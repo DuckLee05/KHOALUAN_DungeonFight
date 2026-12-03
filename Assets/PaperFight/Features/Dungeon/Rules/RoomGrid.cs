@@ -170,7 +170,7 @@ namespace PaperFight.Realtime
         {
             if (HasChest(node))
                 return Chest(room, node.type == RoomType.Boss);
-            return new ArenaObstacle(RoomObjectKind.Wall, room.Center + new V2(0, node.type == RoomType.Shop ? -.48f : -.28f), node.type == RoomType.Shop ? 1.45f : node.type == RoomType.Upgrade ? .65f : .55f, node.type == RoomType.Shop ? .42f : .28f);
+            return new ArenaObstacle(room.Center + new V2(0, node.type == RoomType.Shop ? -.48f : -.28f), node.type == RoomType.Shop ? 1.45f : node.type == RoomType.Upgrade ? .65f : .55f, node.type == RoomType.Shop ? .42f : .28f);
         }
 
         // Tổng quan: Xác định vị trí của một món hàng trong phòng cửa hàng.
@@ -181,13 +181,13 @@ namespace PaperFight.Realtime
         // Tổng quan: Tạo vùng cản tại vị trí của một món hàng.
         // Luồng xử lý: Game lấy vị trí món hàng theo room, count và slot rồi đặt vùng cản có kích thước cố định tại đó.
         // Gọi ArenaObstacle trong WorldObjectTypes.cs.
-        public static ArenaObstacle Merchandise(RoomGeometry room, int count, int slot) => new ArenaObstacle(RoomObjectKind.Wall, MerchandisePosition(room, count, slot), .26f, .20f);
+        public static ArenaObstacle Merchandise(RoomGeometry room, int count, int slot) => new ArenaObstacle(MerchandisePosition(room, count, slot), .26f, .20f);
 
         // Tổng quan: Tạo vùng cản của rương trong phòng.
         // Luồng xử lý: Nếu boss được chọn, game dùng vị trí rương phòng boss; nếu không, game dùng tâm room. Sau đó game dịch vị trí một chút và tạo vùng cản với kích thước cố định.
         // Gọi Chest trong BossGateLayout.cs.
         // Gọi ArenaObstacle trong WorldObjectTypes.cs.
         // Gọi V2 trong ArenaTypes.cs.
-        public static ArenaObstacle Chest(RoomGeometry room, bool boss = false) => new ArenaObstacle(RoomObjectKind.Wall, (boss ? BossGateLayout.Chest(room) : room.Center) + new V2(0, -.43f), .73f, .26f);
+        public static ArenaObstacle Chest(RoomGeometry room, bool boss = false) => new ArenaObstacle((boss ? BossGateLayout.Chest(room) : room.Center) + new V2(0, -.43f), .73f, .26f);
     }
 }

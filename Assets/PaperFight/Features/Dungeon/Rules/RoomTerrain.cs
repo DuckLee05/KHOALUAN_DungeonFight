@@ -24,7 +24,7 @@ namespace PaperFight.Realtime
         public static ArenaObstacle WallFromVisualCenter(V2 centre)
         {
             float halfHeight = (RoomGeometry.WallCellSize * .5f + RoomGrid.FloorOffset) * .5f;
-            return new ArenaObstacle(RoomObjectKind.Wall, centre + new V2(0, halfHeight), RoomGeometry.WallCellSize * .5f, halfHeight);
+            return new ArenaObstacle(centre + new V2(0, halfHeight), RoomGeometry.WallCellSize * .5f, halfHeight);
         }
 
         // Tổng quan: Chuẩn bị bản sao nội dung phòng và vị trí boss phù hợp với địa hình.

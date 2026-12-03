@@ -16,7 +16,6 @@ namespace PaperFight.Realtime
 
         public bool Enemy, CutsProjectiles;
 
-        public int CastId;
 
 
         // ---------------- ĐIỀU KIỆN VÀ XỬ LÝ CHÍNH ----------------
@@ -33,7 +32,6 @@ namespace PaperFight.Realtime
             CutsProjectiles = false;
             Remaining = .18f;
             HalfWidth = InnerRadius = 0;
-            CastId = 0;
         }
 
         // Tổng quan: Kiểm tra vùng đánh có chạm mục tiêu tại centre với bán kính radius không.

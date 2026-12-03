@@ -20,9 +20,7 @@ namespace PaperFight.Unity
 
         GamePreferences preferences;
 
-        public string LastPreviewCue { get; private set; }
 
-        public int PreviewPlayCount { get; private set; }
 
         readonly Dictionary<string, AudioClip> clips = new Dictionary<string, AudioClip>();
 

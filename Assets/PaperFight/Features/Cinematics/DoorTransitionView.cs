@@ -27,17 +27,8 @@ namespace PaperFight.Unity
 
         public bool Revealing { get; private set; }
 
-        // Tổng quan: Cho biết thời gian cảnh cửa đã được vẽ đến.
-        // Luồng xử lý: Game dùng giá trị renderedAge hiện tại.
-        public float Age => renderedAge;
 
-        // Tổng quan: Cho biết cửa đã đóng và qua thời gian chờ ổn định chưa.
-        // Luồng xử lý: Game chỉ báo đã ổn định khi không ở chiều mở, cửa đã đóng hết và renderedAge đã đến SettledAge.
-        public bool Settled => !Revealing && Progress >= 1 && renderedAge >= SettledAge;
 
-        // Tổng quan: Cho biết số điểm tạo hình của hiệu ứng va chạm cửa đang được vẽ.
-        // Luồng xử lý: Nếu có hiệu ứng impact, game lấy số điểm của hình đó; nếu chưa có thì dùng 0.
-        public int ImpactVertices => impact ? impact.RenderedVertexCount : 0;
 
 
         // ---------------- GIAO DIỆN, ÂM THANH VÀ HIỆU ỨNG ----------------
@@ -100,7 +91,6 @@ namespace PaperFight.Unity
         // ---------------- KHAI BÁO VÀ DỮ LIỆU CẦN DÙNG ----------------
         public float Age;
 
-        public int RenderedVertexCount { get; private set; }
 
 
         // ---------------- GIAO DIỆN, ÂM THANH VÀ HIỆU ỨNG ----------------
@@ -116,7 +106,6 @@ namespace PaperFight.Unity
         protected override void OnPopulateMesh(VertexHelper vh)
         {
             vh.Clear();
-            RenderedVertexCount = 0;
             if (Age < 0 || Age > DoorTransitionView.ImpactSeconds)
                 return;
             float t = Age / DoorTransitionView.ImpactSeconds, fade = 1 - t;
@@ -133,7 +122,6 @@ namespace PaperFight.Unity
 
             float centre = rectTransform.rect.width * .5f;
             InkMesh.Line(vh, new Vector2(centre, -rectTransform.rect.height), new Vector2(centre, 0), new Color(1, 1, .9f, fade * .65f), 8 * fade);
-            RenderedVertexCount = vh.currentVertCount;
         }
     }
 }

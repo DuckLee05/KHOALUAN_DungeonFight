@@ -218,7 +218,6 @@ namespace PaperFight.Unity
             }
 
             playerDetailPopup = null;
-            deckSelectedSkill = null;
         }
 
         // Tổng quan: Mở bảng chi tiết của một kỹ năng đang chọn.
@@ -234,7 +233,6 @@ namespace PaperFight.Unity
             if (!deckOpen || !playerScreenPanel || !Skills.Exists(id))
                 return;
             ClosePlayerSkillDetails();
-            deckSelectedSkill = id;
             var popupRoot = UiFactory.Rect("Player skill popup", playerScreenPanel, 0, 0, PlayerScreenWidth, PlayerScreenHeight);
             playerDetailPopup = popupRoot;
             var shade = UiFactory.Panel("Skill popup shade", popupRoot, 0, 0, PlayerScreenWidth, PlayerScreenHeight, new Color(0, 0, 0, .58f));

@@ -127,7 +127,7 @@ namespace PaperFight.Realtime
         // Gọi DamageAmount trong ArenaBattle.SkillProgress.cs.
         void PulsedUltimateVisual(PulsedUltimateRun run, EnemySpellKind kind, DamageArea area, float life)
         {
-            EnemySpells.Add(new EnemySpellEffect { Id = ++nextEnemySpell, Owner = EnemyKind.Boss, Kind = kind, Friendly = true, Origin = area.Origin, Aim = area.Direction, SourceFloor = run.Floor, Reach = area.Reach, Width = area.HalfWidth, Arc = area.Arc, InnerRadius = area.InnerRadius, Lifetime = life, Damage = DamageAmount(run.Skill), GroundOffset = run.Floor.Y - run.Origin.Y, Hit = kind == EnemySpellKind.Pounce || kind == EnemySpellKind.ShockRing ? new HashSet<Foe>() : null });
+            EnemySpells.Add(new EnemySpellEffect { Id = ++nextEnemySpell, Owner = EnemyKind.Boss, Kind = kind, Friendly = true, Origin = area.Origin, Aim = area.Direction, Reach = area.Reach, Width = area.HalfWidth, InnerRadius = area.InnerRadius, Lifetime = life, Damage = DamageAmount(run.Skill), GroundOffset = run.Floor.Y - run.Origin.Y, Hit = kind == EnemySpellKind.Pounce || kind == EnemySpellKind.ShockRing ? new HashSet<Foe>() : null });
         }
 
         // Tổng quan: Gây sát thương cho quái trong vùng đánh của chiêu cuối.

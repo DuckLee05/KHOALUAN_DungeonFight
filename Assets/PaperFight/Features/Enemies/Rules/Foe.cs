@@ -22,11 +22,10 @@ namespace PaperFight.Realtime
 
         public float Clock = 1.5f, Stun, KnockTime, InterruptResist, ChaseTime = 1.15f, ChasePause, HitFlash, AttackPoseTime;
 
-        public float WanderTime, LungeTime, LungeElapsed, VolleyWait;
+        public float WanderTime, LungeTime, LungeElapsed;
 
-        public int VolleyRemaining, VolleyBeat;
 
-        public V2 LungeStart, LungeDirection;
+        public V2 LungeDirection;
 
         public bool LungeHit, LungeBoss;
 
@@ -112,9 +111,6 @@ namespace PaperFight.Realtime
             }
         }
 
-        // Tổng quan: Cho biết vị trí dùng làm tâm đòn đánh xuống đất của boss.
-        // Luồng xử lý: Game dùng vị trí đã ngắm trong Target.
-        public V2 BossGroundOrigin => Target;
 
         // Tổng quan: Cho biết vùng nguy hiểm của đòn boss.
         // Luồng xử lý: Game lấy vùng tương ứng với đòn đang dùng từ NewBossDangerArea.

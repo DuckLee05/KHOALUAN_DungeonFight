@@ -130,7 +130,6 @@ namespace PaperFight.Realtime
                 previous.pendingCasts.Clear();
             }
 
-            nextCastId = previous.nextCastId;
             nextSwingSequence = previous.nextSwingSequence;
             nextDualEffect = previous.nextDualEffect;
             playerGestureSequence = previous.playerGestureSequence;
@@ -162,8 +161,6 @@ namespace PaperFight.Realtime
         {
             foreach (var item in enemyBlueprint.Where(x => Math.Max(1, x.phase) == phase))
             {
-                EnemyKind kind = EnemyRoster.Kind(item.kind);
-                int hp = ArenaBalance.ScaledHealth(kind, roomContent.encounterTier);
                 var foe = MakeEncounterFoe(item);
                 foe.Position = RoomSpawnSafety.Find(foe, Room, Obstacles, Foes, Player);
                 Foes.Add(foe);

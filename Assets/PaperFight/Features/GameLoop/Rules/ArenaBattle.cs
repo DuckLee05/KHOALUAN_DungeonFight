@@ -84,9 +84,6 @@ namespace PaperFight.Realtime
         // Luồng xử lý: Nếu có đòn active, game lấy mã kỹ năng của đòn đó; nếu không thì không có mã.
         public string ActiveId => active?.Skill.Id;
 
-        // Tổng quan: Cho biết mã lượt đánh đang hoạt động chính.
-        // Luồng xử lý: Nếu có đòn active, game lấy mã của lượt đó; nếu không thì dùng 0.
-        public int ActiveCastId => active?.Id ?? 0;
 
         // Tổng quan: Cho biết mã kỹ năng của đòn đầu tiên đang chờ.
         // Luồng xử lý: Nếu pendingCasts còn đòn chờ, game lấy mã kỹ năng của đòn đầu hàng; nếu không thì không có mã.
@@ -102,7 +99,7 @@ namespace PaperFight.Realtime
 
         readonly Queue<Cast> pendingCasts = new Queue<Cast>();
 
-        int nextCastId, nextShotId, nextSwingSequence;
+        int nextShotId, nextSwingSequence;
 
         readonly ArenaRng combatRng;
 
@@ -112,18 +109,16 @@ namespace PaperFight.Realtime
 
         ArenaObstacle chest;
 
-        bool hazardsDisabled;
 
         sealed class Cast
         {
 
             // ---------------- KHAI BÁO VÀ DỮ LIỆU CẦN DÙNG ----------------
-            public ComboRun Combo;
             public Foe FollowTarget;
 
             public Skill Skill;
 
-            public int Id, HitsDone;
+            public int HitsDone;
 
             public float Time, AdvanceDone, AdvanceStart = -1;
 
@@ -158,7 +153,6 @@ namespace PaperFight.Realtime
             impactRng = new ArenaRng(combatSeed ^ 0x6D2B79F5u);
             Room = geometry;
             roomContent = content;
-            hazardsDisabled = cleared;
             if (Room != null)
                 Player = Room.Center;
             if (ultimate != null && !Skills.Get(ultimate).Ultimate)

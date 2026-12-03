@@ -145,15 +145,13 @@ namespace PaperFight.Realtime
 
         public EnemyKind EnemyKind;
 
-        public BossAttack BossAttack;
 
-        public BossSpecial BossSpecial;
 
         public bool Friendly;
 
         public V2 Position, Direction;
 
-        public int Amount, HitIndex, CastId;
+        public int Amount, HitIndex;
 
         public int SwingSequence = -1;
 
@@ -163,7 +161,6 @@ namespace PaperFight.Realtime
 
         public SkillShape Shape;
 
-        public AttackMotion Motion;
 
         public float Reach, Duration, Arc;
 

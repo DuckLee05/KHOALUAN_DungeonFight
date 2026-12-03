@@ -83,8 +83,6 @@ namespace PaperFight.Realtime
                     var p = region.Origin + template.WorldPosition(item, region.Geometry);
                     if (item.kind == RoomObjectKind.Wall)
                         obstacles.Add(RoomTerrain.Block(p));
-                    else
-                        ;
                 }
             }
 
@@ -279,27 +277,6 @@ namespace PaperFight.Realtime
             return false;
         }
 
-        // Tổng quan: Kiểm tra một vùng tròn có vướng rương, trạm hoặc hàng chưa bán không.
-        // Luồng xử lý: Game xét từng phòng có vật cản của trạm, dùng position và radius kiểm tra rương hoặc trạm; với cửa hàng, game kiểm tra thêm các món chưa bán.
-        // Gọi HasSolid, Merchandise trong RoomGrid.cs.
-        // Gọi Blocks trong WorldObjectTypes.cs.
-        public bool ChestBlocks(V2 position, float radius)
-        {
-            foreach (var node in map.nodes)
-            {
-                if (!RoomStations.HasSolid(node))
-                    continue;
-                var region = rooms[node.id];
-                if (chests[node.id].Blocks(position - region.Origin, radius))
-                    return true;
-                if (node.type == RoomType.Shop && node.shopOffer != null)
-                    for (int i = 0; i < node.shopOffer.Length; i++)
-                        if ((node.shopMask & (1 << i)) == 0 && RoomStations.Merchandise(region.Geometry, node.shopOffer.Length, i).Blocks(position - region.Origin, radius))
-                            return true;
-            }
-
-            return false;
-        }
 
         // Tổng quan: Kiểm tra sàn có phủ liên tục một đoạn theo chiều dọc không.
         // Luồng xử lý: Tại vị trí x, game tìm các phần sàn có thể nối từ top xuống bottom. Nếu phủ đến hết đoạn thì đạt; nếu có khoảng trống không nối tiếp được thì không đạt.

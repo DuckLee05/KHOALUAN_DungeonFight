@@ -131,29 +131,6 @@ namespace PaperFight.Unity
             }
         }
 
-        // Tổng quan: Vẽ một đốm sáng mềm.
-        // Luồng xử lý: Game tạo nhiều lớp sáng quanh p, dùng radius để xác định kích thước và làm ánh sáng mờ về mép.
-        static void Blob(VertexHelper vh, Vector2 p, Vector2 radius, Color tint)
-        {
-            const int segments = 24;
-            for (int ring = 5; ring >= 1; ring--)
-            {
-                float size = ring / 5f;
-                var center = tint;
-                center.a *= .11f;
-                var edge = center;
-                edge.a = 0;
-                for (int i = 0; i < segments; i++)
-                {
-                    float a = i * Mathf.PI * 2 / segments, b = (i + 1) * Mathf.PI * 2 / segments;
-                    int n = vh.currentVertCount;
-                    vh.AddVert(p, center, Vector2.zero);
-                    vh.AddVert(p + new Vector2(Mathf.Cos(a) * radius.x, Mathf.Sin(a) * radius.y) * size, edge, Vector2.zero);
-                    vh.AddVert(p + new Vector2(Mathf.Cos(b) * radius.x, Mathf.Sin(b) * radius.y) * size, edge, Vector2.zero);
-                    vh.AddTriangle(n, n + 1, n + 2);
-                }
-            }
-        }
 
         // Tổng quan: Vẽ ánh sáng cho giáp hoặc điểm đánh trúng.
         // Luồng xử lý: Game xóa hình cũ, rồi vẽ ánh sáng theo phần đang có: viền giáp hoặc ánh xanh nước tại điểm chạm. Cuối cùng game ghi số điểm đã dùng để vẽ.

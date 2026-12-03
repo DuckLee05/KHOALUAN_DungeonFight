@@ -32,7 +32,7 @@ namespace PaperFight.Unity
             // ---------------- KHAI BÁO VÀ DỮ LIỆU CẦN DÙNG ----------------
             public int version = 2;
 
-            public uint seed, rollState, rewardState, shopState, roomState;
+            public uint seed, rewardState, shopState;
 
             public int entrySide = -1;
 
@@ -76,10 +76,8 @@ namespace PaperFight.Unity
                 var data = new PlayerRunSave
                 {
                     seed = runSeed,
-                    rollState = rollRng?.State ?? 1,
                     rewardState = rewardRng?.State ?? 1,
                     shopState = shopRng?.State ?? 1,
-                    roomState = roomRng?.State ?? 1,
                     entrySide = entrySide.HasValue ? (int)entrySide.Value : -1,
                     worldTime = runWorld?.Time ?? 0,
                     floor = chainIndex,
@@ -200,10 +198,8 @@ namespace PaperFight.Unity
                 runShield = d.shield;
                 unlockedSlots = d.unlockedSlots;
                 RestoreCardCopies(d);
-                rollRng = new ArenaRng(d.rollState);
                 rewardRng = new ArenaRng(d.rewardState);
                 shopRng = new ArenaRng(d.shopState);
-                roomRng = new ArenaRng(d.roomState);
                 LoadTemplates();
                 ResetMoneyCounter();
                 entrySide = d.entrySide < 0 ? null : (DoorSide? )d.entrySide;

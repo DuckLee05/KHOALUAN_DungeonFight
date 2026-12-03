@@ -10,7 +10,6 @@ namespace PaperFight.Realtime
     {
 
         // ---------------- KHAI BÁO VÀ DỮ LIỆU CẦN DÙNG ----------------
-        public readonly RoomObjectKind Kind;
 
         public readonly V2 Position;
 
@@ -19,10 +18,9 @@ namespace PaperFight.Realtime
 
         // ---------------- ĐIỀU KIỆN VÀ XỬ LÝ CHÍNH ----------------
         // Tổng quan: Chuẩn bị thông tin của một vật cản hình chữ nhật.
-        // Luồng xử lý: Game lưu loại kind, vị trí position cùng nửa chiều rộng halfWidth và nửa chiều cao halfHeight để xét va chạm.
-        public ArenaObstacle(RoomObjectKind kind, V2 position, float halfWidth, float halfHeight)
+        // Luồng xử lý: Game lưu vị trí position cùng nửa chiều rộng halfWidth và nửa chiều cao halfHeight để xét va chạm.
+        public ArenaObstacle(V2 position, float halfWidth, float halfHeight)
         {
-            Kind = kind;
             Position = position;
             HalfWidth = halfWidth;
             HalfHeight = halfHeight;
@@ -57,14 +55,5 @@ namespace PaperFight.Realtime
             return Slab(a.X, d.X, Position.X - HalfWidth + epsilon, Position.X + HalfWidth - epsilon) && Slab(a.Y, d.Y, Position.Y - HalfHeight + epsilon, Position.Y + HalfHeight - epsilon);
         }
 
-        // Tổng quan: Kiểm tra một vùng tròn có lấn vào vật cản không.
-        // Luồng xử lý: Game tìm điểm trên vật cản gần p nhất rồi so khoảng cách với radius; nếu khoảng cách nhỏ hơn bán kính thì vùng tròn lấn vào vật cản.
-        // Gọi Distance, V2 trong ArenaTypes.cs.
-        public bool Blocks(V2 p, float radius)
-        {
-            float x = Math.Max(Position.X - HalfWidth, Math.Min(p.X, Position.X + HalfWidth));
-            float y = Math.Max(Position.Y - HalfHeight, Math.Min(p.Y, Position.Y + HalfHeight));
-            return V2.Distance(p, new V2(x, y)) < radius;
-        }
     }
 }

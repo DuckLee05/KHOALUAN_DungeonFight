@@ -10,7 +10,7 @@ namespace PaperFight.Unity
     {
 
         // ---------------- KHAI BÁO VÀ DỮ LIỆU CẦN DÙNG ----------------
-        RectTransform contactGlowLayer, contactBodyLayer, fxWeaponLayer, fxGlowLayer, fxBodyLayer;
+        RectTransform contactGlowLayer, contactBodyLayer, fxGlowLayer, fxBodyLayer;
 
 
         // ---------------- GIAO DIỆN, ÂM THANH VÀ HIỆU ỨNG ----------------
@@ -22,7 +22,6 @@ namespace PaperFight.Unity
                 return;
             contactGlowLayer = CombatFxLayer("Contact glow batch");
             contactBodyLayer = CombatFxLayer("Contact body batch");
-            fxWeaponLayer = CombatFxLayer("Melee weapon layer");
             fxGlowLayer = CombatFxLayer("Skill glow batch");
             fxBodyLayer = CombatFxLayer("Skill body batch");
         }

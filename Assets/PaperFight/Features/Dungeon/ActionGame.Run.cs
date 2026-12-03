@@ -191,7 +191,6 @@ namespace PaperFight.Unity
             pool.Clear();
             upgrades.Clear();
             loadout = SkillEquipment.Initial(pool);
-            deckSelectedSkill = null;
             hp = maxHp = PlayerSkills.MaxHealth();
             gold = 0;
             runShield = 0;
@@ -200,10 +199,8 @@ namespace PaperFight.Unity
             chainIndex = 0;
             runSeed = (uint)DateTime.UtcNow.Ticks;
             pendingWorldPosition = null;
-            rollRng = new ArenaRng(runSeed ^ 0x7f4a7c15u);
             rewardRng = new ArenaRng(runSeed ^ 0x9e3779b9u);
             shopRng = new ArenaRng(runSeed ^ 0x85ebca6bu);
-            roomRng = new ArenaRng(runSeed ^ 0x6a09e667u);
             LoadTemplates();
             runMap = RunMapGenerator.Generate(runSeed, chainIndex, templates.Values.ToArray());
             EnsureWorldGeometry();

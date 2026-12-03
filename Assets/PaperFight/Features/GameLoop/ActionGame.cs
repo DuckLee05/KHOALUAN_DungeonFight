@@ -42,13 +42,13 @@ namespace PaperFight.Unity
 
         ArenaBattle battle;
 
-        ArenaRng rollRng, rewardRng, shopRng, roomRng;
+        ArenaRng rewardRng, shopRng;
 
         RoomGeometry roomGeometry;
 
         RealtimeBindings bindings;
 
-        string[] loadout, rewardOffer, shopOffer;
+        string[] loadout, rewardOffer;
 
         string ultimate;
 

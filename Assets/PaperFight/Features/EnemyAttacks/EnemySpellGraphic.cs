@@ -20,7 +20,6 @@ namespace PaperFight.Unity
 
         public float Unit = 96;
 
-        public int RenderedVertexCount { get; private set; }
 
         public bool GroundOnly;
 
@@ -227,7 +226,6 @@ namespace PaperFight.Unity
                         CircleEdge(vh, c, 18 + t * 12, new Color(.08f, .08f, .08f, .5f), 1.4f);
                     }
 
-                RenderedVertexCount = vh.currentVertCount;
             }
         }
 

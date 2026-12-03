@@ -21,7 +21,6 @@ namespace PaperFight.Realtime
             -110
         };
 
-        public const float BossStoneSpeed = 6.5f;
 
 
         // ---------------- ĐIỀU KIỆN VÀ XỬ LÝ CHÍNH ----------------

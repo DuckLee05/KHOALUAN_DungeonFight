@@ -487,7 +487,7 @@ namespace PaperFight.Unity
                     }
                     else
                     {
-                        var obstacle = item.kind == RoomObjectKind.Wall ? RoomTerrain.Block(new V2()) : new ArenaObstacle(item.kind, new V2(), .38f * item.size, .38f * item.size);
+                        var obstacle = item.kind == RoomObjectKind.Wall ? RoomTerrain.Block(new V2()) : new ArenaObstacle(new V2(), .38f * item.size, .38f * item.size);
                         DrawObstacle(roomPreview, obstacle, point);
                     }
                 }

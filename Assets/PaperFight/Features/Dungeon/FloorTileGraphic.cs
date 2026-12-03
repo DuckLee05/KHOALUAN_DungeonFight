@@ -19,7 +19,6 @@ namespace PaperFight.Unity
 
         public float CellPixels;
 
-        public int RenderedVertexCount { get; private set; }
 
         // Tổng quan: Chọn ảnh dùng để vẽ các ô sàn.
         // Luồng xử lý: Nếu Texture có ảnh, game dùng ảnh đó; nếu không, game dùng ảnh trắng.
@@ -50,7 +49,6 @@ namespace PaperFight.Unity
                 vh.AddTriangle(start, start + 2, start + 3);
             }
 
-            RenderedVertexCount = vh.currentVertCount;
         }
     }
 }

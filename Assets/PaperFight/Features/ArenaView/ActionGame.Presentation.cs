@@ -18,7 +18,7 @@ namespace PaperFight.Unity
         // ---------------- KHAI BÁO VÀ DỮ LIỆU CẦN DÙNG ----------------
         Image hero, heroWeapon, heroOffhandWeapon, heroShadow, heroFlash, aimCursor;
 
-        Sprite heroSprite, circle, wallTile, wallFront, gateClosed, gateClosedFront, floorArt;
+        Sprite heroSprite, circle, wallTile, wallFront, gateClosed, gateClosedFront;
 
         Sprite[] bloodFrames;
 
@@ -137,7 +137,6 @@ namespace PaperFight.Unity
             circle = CircleSprite();
             bloodFrames = RealtimeAssets.Frames("Realtime/Hero/blood-splat-strip", 3);
             heroSprite = NinjaSprites.Get(NinjaSprites.Idle);
-            floorArt = RealtimeAssets.Sprite("Realtime/World/ink-floor");
             wallTile = WorldBlockArt.WallTop();
             wallFront = WorldBlockArt.WallFront();
             gateClosed = WorldBlockArt.ClosedTop();
@@ -197,7 +196,7 @@ namespace PaperFight.Unity
                 UiFactory.Clear(arenaFx);
             if (combatFx)
                 UiFactory.Clear(combatFx);
-            contactGlowLayer = contactBodyLayer = fxWeaponLayer = fxGlowLayer = fxBodyLayer = null;
+            contactGlowLayer = contactBodyLayer = fxGlowLayer = fxBodyLayer = null;
             if (actors)
             {
                 if (preserveWorld)
